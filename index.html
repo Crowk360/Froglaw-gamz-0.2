@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Froglaw gamz</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0b1a0b;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #163516, #0b1a0b, #000);
+            z-index: -2;
+            animation: swampFog 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes swampFog {
+            0% { filter: blur(0px) brightness(1); }
+            100% { filter: blur(4px) brightness(1.2); }
+        }
+
+        .top-bar {
+            width: 100%;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #0f1f0f;
+            border-bottom: 2px solid #00ff8833;
+            box-shadow: 0 0 15px #00ff8833;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .site-logo {
+            height: 60px;
+            width: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        .top-btn {
+            padding: 10px 18px;
+            background: #00ff88;
+            color: black;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.2s;
+            box-shadow: 0 0 10px #00ff88;
+            cursor: pointer;
+        }
+
+        .top-btn:hover {
+            background: white;
+        }
+
+        #searchBar {
+            margin-left: auto;
+            width: 250px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 2px solid #00ff88;
+            background: #112211;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 0 10px #00ff8833;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0 10px 0;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 15px #00ff88;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #ccffcc;
+            text-shadow: 0 0 8px #00ff8855;
+        }
+
+        /* ⭐ GAME GRID — 11 COLUMNS + SMOOTH SIDE SCROLL */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            gap: 25px;
+            padding: 40px;
+            width: max-content;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            margin: auto;
+        }
+
+        .game-card {
+            background: #0f1f0f;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+            border: 2px solid #00ff8833;
+            box-shadow: 0 0 10px #00ff8833;
+            width: 200px;
+        }
+
+        .game-card:hover {
+            transform: scale(1.07);
+            border-color: #00ff88;
+            box-shadow: 0 0 20px #00ff88;
+        }
+
+        .game-card img {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        .play-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 18px;
+            background: #00ff88;
+            color: black;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        /* ⭐ PAGES */
+        #importantPage, #proxyPage, #proxy2Page {
+            display: none;
+            padding: 40px;
+            text-align: center;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        #proxyPage h1, #proxy2Page h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 25px #00ff88;
+        }
+
+        #proxy2Page h1 {
+            font-size: 5rem;
+        }
+
+        #proxyPage img, #proxy2Page img {
+            width: 350px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 25px #00ff88;
+        }
+
+        #proxy2Page img {
+            width: 500px;
+        }
+
+        #proxyPage p, #proxy2Page p {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: #ccffcc;
+        }
+
+        .back-games-btn, .proxy2-btn {
+            margin-top: 30px;
+            padding: 12px 22px;
+            background: #00ff88;
+            color: black;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        .back-games-btn:hover, .proxy2-btn:hover {
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="top-bar">
+    <img src="icons/logo.png" class="site-logo">
+    <div class="top-btn" onclick="showImportant()">Important</div>
+    <div class="top-btn" onclick="showProxy()">Proxy</div>
+    <input type="text" id="searchBar" placeholder="Search games..." onkeyup="searchGames()">
+</div>
+
+<header>
+    Froglaw gamz
+    <div class="subtitle">These games are cool I guess</div>
+</header>
+
+<!-- ⭐ GAME GRID ⭐ -->
+<div class="game-grid" id="gameGrid">
+
+    <!-- ALL YOUR EXISTING GAMES -->
+    <div class="game-card" data-title="tic tac toe"><img src="icons/tictactoe.png"><h3>Tic Tac Toe</h3><a class="play-btn" href="tic-tac-toe.html">Play</a></div>
+    <div class="game-card" data-title="snake"><img src="icons/snake.png"><h3>Snake</h3><a class="play-btn" href="snake.html">Play</a></div>
+    <div class="game-card" data-title="flappy block"><img src="icons/flappy.png"><h3>Flappy Block</h3><a class="play-btn" href="flappy.html">Play</a></div>
+    <div class="game-card" data-title="slope clone"><img src="icons/slopeclone.png"><h3>Slope Clone</h3><a class="play-btn" href="slope-clone.html">Play</a></div>
+    <div class="game-card" data-title="ovo dimensions"><img src="icons/ovodimensions.png"><h3>OVO Dimensions</h3><a class="play-btn" href="ovo-dimensions.html">Play</a></div>
+    <div class="game-card" data-title="yellowguy"><img src="icons/yellowguy.png"><h3>Yellowguy</h3><a class="play-btn" href="yellowguy.html">Play</a></div>
+    <div class="game-card" data-title="racebattle"><img src="icons/racebattle.png"><h3>Racebattle</h3><a class="play-btn" href="racebattle.html">Play</a></div>
+    <div class="game-card" data-title="crazycattle"><img src="icons/crazycattle.png"><h3>Crazy Cattle</h3><a class="play-btn" href="crazycattle.html">Play</a></div>
+    <div class="game-card" data-title="fivenights"><img src="icons/fivenights.png"><h3>Five Nights</h3><a class="play-btn" href="fivenights.html">Play</a></div>
+    <div class="game-card" data-title="bitlife"><img src="icons/bitlife.png"><h3>Bitlife</h3><a class="play-btn" href="bitlife.html">Play</a></div>
+    <div class="game-card" data-title="delt"><img src="icons/delt.png"><h3>Delt</h3><a class="play-btn" href="delt.html">Play</a></div>
+    <div class="game-card" data-title="retro"><img src="icons/retro.png"><h3>Retro</h3><a class="play-btn" href="retro.html">Play</a></div>
+    <div class="game-card" data-title="stick"><img src="icons/stick.png"><h3>Stick</h3><a class="play-btn" href="stick.html">Play</a></div>
+
+    <!-- ⭐ NEW 6 GAMES ⭐ -->
+    <div class="game-card" data-title="cs-go"><img src="icons/cs-go.png"><h3>CS-GO</h3><a class="play-btn" href="cs-go.html">Play</a></div>
+    <div class="game-card" data-title="Nuggetclicker"><img src="icons/Nuggetclicker.png"><h3>Nuggetclicker</h3><a class="play-btn" href="Nuggetclicker.html">Play</a></div>
+    <div class="game-card" data-title="idleMinertycoon"><img src="icons/idleMinertycoon.png"><h3>Idle Miner Tycoon</h3><a class="play-btn" href="idleMinertycoon.html">Play</a></div>
+    <div class="game-card" data-title="growAgarden"><img src="icons/growAgarden.png"><h3>Grow A Garden</h3><a class="play-btn" href="growAgarden.html">Play</a></div>
+    <div class="game-card" data-title="FnafWrld"><img src="icons/FnafWrld.png"><h3>Fnaf World</h3><a class="play-btn" href="FnafWrld.html">Play</a></div>
+    <div class="game-card" data-title="escapeRoadCity"><img src="icons/escapeRoadCity.png"><h3>Escape Road City</h3><a class="play-btn" href="escapeRoadCity.html">Play</a></div>
+
+</div>
+
+<!-- IMPORTANT PAGE -->
+<div id="importantPage">
+    <h1>Important Notice</h1>
+    <p>
+        this is owner by 2forc. these games are from other creators and i do not take any credit for any of them.
+        Please use at your own risk and enjoy the experience of gaming.
+    </p>
+    <div class="back-games-btn" onclick="showGames()">Back to Games</div>
+</div>
+
+<!-- PROXY PAGE -->
+<div id="proxyPage">
+    <h1>YOU JUST GOT STICK BUGGED</h1>
+    <img src="icons/stick.png">
+    <p>lol i cant make a proxxy that dosent get blocked lmao</p>
+
+    <div class="proxy2-btn" onclick="showProxy2()">heres that actual proxxy lol</div>
+
+    <div class="back-games-btn" onclick="showGames()">Back to Games</div>
+</div>
+
+<!-- SECOND STICKBUG PAGE -->
+<div id="proxy2Page">
+    <h1>YOU JUST GOT STICKBUGGED AGAIN LMAO</h1>
+    <img src="icons/stick.png">
+    <p style="font-size:1.4rem;">(again lol)</p>
+
+    <div class="back-games-btn" onclick="showGames()">Back to Games</div>
+</div>
+
+<script>
+function searchGames() {
+    let input = document.getElementById("searchBar").value.toLowerCase();
+    let cards = document.querySelectorAll(".game-card");
+    cards.forEach(card => {
+        let title = card.getAttribute("data-title");
+        card.style.display = title.includes(input) ? "block" : "none";
+    });
+}
+
+function hideAll() {
+    document.getElementById("gameGrid").style.display = "none";
+    document.getElementById("importantPage").style.display = "none";
+    document.getElementById("proxyPage").style.display = "none";
+    document.getElementById("proxy2Page").style.display = "none";
+}
+
+function showImportant() {
+    hideAll();
+    document.getElementById("importantPage").style.display = "block";
+}
+
+function showProxy() {
+    hideAll();
+    document.getElementById("proxyPage").style.display = "block";
+}
+
+function showProxy2() {
+    hideAll();
+    document.getElementById("proxy2Page").style.display = "block";
+}
+
+function showGames() {
+    hideAll();
+    document.getElementById("gameGrid").style.display = "grid";
+}
+</script>
+
+</body>
+</html>
